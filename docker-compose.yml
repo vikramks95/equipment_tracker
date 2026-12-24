@@ -1,0 +1,17 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+  backend:
+    build: ./backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/equipment
+      JWT_SECRET: ${JWT_SECRET:-local-demo-secret}
+    depends_on: [mongo]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  mongo-data:
